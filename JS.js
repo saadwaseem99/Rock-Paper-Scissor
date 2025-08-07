@@ -25,24 +25,24 @@ const resetBtn = () =>{
 resetGame.addEventListener(("click"), ()=>{
     resetBtn();
 })
-const drawGame = ()=>{
+const drawGame = (comChoice)=>{
         
-        gameResult.innerText = "Game Draw! Try Again";
+        gameResult.innerText = `Computer Chosed ${comChoice}, Game Draw! Try Again`;
         gameResult.style.backgroundColor="";
         
 }
-const showWinner = (userWin) =>{
+const showWinner = (userWin , comChoice) =>{
     if (userWin){
         userScore++;
          scoreOfUser.innerText = userScore;
-         gameResult.innerText = "Congratulations! You win the Game";
+         gameResult.innerText = ` Computer Chosed ${comChoice},  You win the Game`;
          gameResult.style.backgroundColor="Green";
 
     }
     else{
         comScore++;
          scoreOfCom.innerText= comScore;
-         gameResult.innerText = "Computer win the Game";
+         gameResult.innerText = `Computer Chosed ${comChoice}, Computer win the Game`;
          gameResult.style.backgroundColor="red";
         }
 }
@@ -51,7 +51,7 @@ const playGame = (userChoice)=>{
     let comChoice = genNum();
     
      if (userChoice === comChoice){
-     drawGame();
+     drawGame(comChoice);
     }
     else {
         let userWin = true;
@@ -64,7 +64,7 @@ const playGame = (userChoice)=>{
         else {
             userWin = comChoice=== "paper" ? true  : false;
         }
-         showWinner(userWin);
+         showWinner(userWin, comChoice);
     }
    
 
